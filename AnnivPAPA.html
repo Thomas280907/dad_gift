@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Le Coffre-Fort d'Anniversaire</title>
+  <style>
+    :root {
+      --bg-dark: #0f131a;
+      --metal: #1c222d;
+      --metal-light: #2a3240;
+      --gold: #d4af37;
+      --gold-light: #f3d97c;
+      --text: #f4f1ea;
+      --muted: #b0b6c2;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #1f2736, var(--bg-dark) 70%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .vault-wrapper {
+      width: 100%;
+      max-width: 520px;
+      background: linear-gradient(145deg, var(--metal-light), var(--metal));
+      border: 3px solid var(--gold);
+      border-radius: 20px;
+      padding: 32px 28px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65), inset 0 0 25px rgba(212, 175, 55, 0.12);
+      text-align: center;
+      position: relative;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-family: Georgia, serif;
+      font-size: 1.9rem;
+      color: var(--gold-light);
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.5;
+      margin-bottom: 24px;
+    }
+
+    /* Cadran du coffre */
+    .dial {
+      width: 110px;
+      height: 110px;
+      margin: 0 auto 22px;
+      border-radius: 50%;
+      border: 6px solid var(--gold);
+      background: radial-gradient(circle, #2d3646 30%, #141922 95%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.8), 0 0 20px rgba(212, 175, 55, 0.25);
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      font-size: 2rem;
+    }
+
+    .dial.spin {
+      transform: rotate(360deg);
+    }
+
+    .clues {
+      text-align: left;
+      background: rgba(10, 14, 20, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .clues p {
+      margin-bottom: 8px;
+    }
+
+    .clues p:last-child {
+      margin-bottom: 0;
+    }
+
+    .clues strong {
+      color: var(--gold-light);
+    }
+
+    .code-form {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    input[type="text"] {
+      width: 160px;
+      padding: 12px 14px;
+      font-size: 1.25rem;
+      letter-spacing: 0.3em;
+      text-align: center;
+      background: #0d1117;
+      border: 2px solid var(--gold);
+      border-radius: 10px;
+      color: var(--gold-light);
+      outline: none;
+    }
+
+    input[type="text"]::placeholder {
+      color: rgba(243, 217, 124, 0.35);
+      letter-spacing: 0.2em;
+    }
+
+    button {
+      padding: 12px 20px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #111;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    button:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .error {
+      color: #ff7b7b;
+      font-size: 0.88rem;
+      min-height: 20px;
+    }
+
+    /* Contenu secret une fois ouvert */
+    .secret-content {
+      display: none;
+      animation: fadeIn 0.8s ease forwards;
+    }
+
+    .secret-content.open {
+      display: block;
+    }
+
+    .lock-screen.hidden {
+      display: none;
+    }
+
+    .gift-box {
+      margin-top: 20px;
+      padding: 18px;
+      border-radius: 12px;
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px dashed var(--gold);
+      text-align: left;
+      line-height: 1.6;
+    }
+
+    .gift-box h2 {
+      font-family: Georgia, serif;
+      font-size: 1.25rem;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+    }
+
+    .reset-btn {
+      margin-top: 20px;
+      background: transparent;
+      color: var(--gold-light);
+      border: 1px solid var(--gold);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="vault-wrapper">
+    <!-- ÉCRAN VERROUILLÉ -->
+    <section class="lock-screen" id="lockScreen">
+      <div class="badge">Accès réservé • Anniversaire</div>
+      <div class="dial" id="dial">🔒</div>
+      <h1>Le Coffre-Fort de Papa</h1>
+      <p class="subtitle">
+        Trouve le code secret à 4 chiffres grâce aux indices ci-dessous pour débloquer ta surprise d'anniversaire.
+      </p>
+
+      <div class="clues">
+        <p><strong>Indice 1 :</strong> Le nombre d'enfants que tu as.</p>
+        <p><strong>Indice 2 :</strong> Le dernier chiffre de l'année de naissance de ton fils ainé</p>
+        <p><strong>Indice 3 :</strong> Le dernier chiffre de l'année de naissance de ton fils cadet</p>
+        <p><strong>Indice 4 :</strong> Un petit calcul pour tes méninges: 6+2*3-12/2-3</p>
+        <p><strong>Indice 5 :</strong> (Ne compte pas dans le code) Le nombre de lettres que contient le prénom de ton fils préféré.</p>
+      </div>
+
+      <form class="code-form" id="unlockForm">
+        <input
+          type="text"
+          id="codeInput"
+          maxlength="4"
+          placeholder="••••"
+          autocomplete="off"
+          required
+        />
+        <button type="submit">Déverrouiller</button>
+      </form>
+      <p class="error" id="errorMsg"></p>
+    </section>
+
+    <!-- CONTENU DÉBLOQUÉ -->
+    <section class="secret-content" id="secretContent">
+      <div class="badge">Coffre déverrouillé</div>
+      <div class="dial spin">🎉</div>
+      <h1>Joyeux Anniversaire Papa !</h1>
+      <p class="subtitle">
+        Bravo, tu as percé le code ! Merci pour tous les souvenirs, les fous rires et les précieux conseils.
+      </p>
+
+      <div class="gift-box">
+        <h2>Ta surprise est débloquée</h2>
+        <p>
+          <strong>Cadeau :</strong> Ferme les yeux, compte jusqu'à 10 et rouvre les yeux !<br />
+          <strong>Date :</strong> 29/12/2026 à 20h.<br />
+          <strong>Signé :</strong> Toute ta famille qui t'aime.
+          <strong>Coup d'oeil :</strong> Que remarques-tu sur le code du coffre ?
+        </p>
+      </div>
+
+      <button type="button" class="reset-btn" id="resetBtn">Refermer le coffre</button>
+    </section>
+  </main>
+
+  <script>
+    // Modifie ce code secret à 4 chiffres avec le tien !
+    const SECRET_CODE = "2503";
+
+    const form = document.getElementById("unlockForm");
+    const codeInput = document.getElementById("codeInput");
+    const errorMsg = document.getElementById("errorMsg");
+    const lockScreen = document.getElementById("lockScreen");
+    const secretContent = document.getElementById("secretContent");
+    const dial = document.getElementById("dial");
+    const resetBtn = document.getElementById("resetBtn");
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (codeInput.value.trim() === SECRET_CODE) {
+        errorMsg.textContent = "";
+        dial.classList.add("spin");
+        setTimeout(() => {
+          lockScreen.classList.add("hidden");
+          secretContent.classList.add("open");
+        }, 650);
+      } else {
+        errorMsg.textContent = "Mauvais code ! Essaie encore.";
+        codeInput.value = "";
+        codeInput.focus();
+      }
+    });
+
+    resetBtn.addEventListener("click", () => {
+      secretContent.classList.remove("open");
+      lockScreen.classList.remove("hidden");
+      dial.classList.remove("spin");
+      codeInput.value = "";
+      errorMsg.textContent = "";
+    });
+  </script>
+</body>
+</html>
